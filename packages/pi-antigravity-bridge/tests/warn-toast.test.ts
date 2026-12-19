@@ -37,6 +37,10 @@ test("silent set: aborts, connection exits and turn-end are surfaced elsewhere",
 	// onTurnEnd logs warn for every failed turn, but the turn already
 	// finalizes with an error block in pi; the toast duplicated it (issue #67).
 	assert.equal(warnToastText("turn-end", { status: "ERROR", error: "ACP stalled" }), null);
+	// The credential-marker check logs "auth-metadata" at warn tier on every
+	// start while the TUI hint is the user-facing copy; keyring-only logins
+	// legitimately leave no marker files, so the toast must stay silent.
+	assert.equal(warnToastText("auth-metadata", { found: false }), null);
 });
 
 test("turn-error keeps its reason copy", () => {

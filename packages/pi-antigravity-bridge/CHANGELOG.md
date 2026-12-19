@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- The credential-marker check's `auth-metadata` warn log no longer surfaces as a persistent "Antigravity warning: auth-metadata" toast: `auth-metadata` joins `warnToastText()`'s silent set, since the TUI already shows its own friendly credentials hint and keyring-only logins legitimately leave no marker files. [src/warn-toast.ts](src/warn-toast.ts), [tests/warn-toast.test.ts](tests/warn-toast.test.ts).
+
 ## [1.23.8] - 2026-12-18
 
 ### Changed

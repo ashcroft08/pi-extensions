@@ -8,7 +8,14 @@
  *  error block carries the failure). */
 
 export function warnToastText(event: string, data?: unknown): string | null {
-	if (event.startsWith("abort:") || event === "connection-exited" || event === "turn-end") return null;
+	if (
+		event.startsWith("abort:") ||
+		event === "connection-exited" ||
+		event === "turn-end" ||
+		// Soft credential-marker hint: the TUI already toasts its own friendly copy,
+		// and keyring-only logins leave no files, so the warning tier must stay quiet.
+		event === "auth-metadata"
+	) return null;
 	const d = (data ?? {}) as Record<string, unknown>;
 	if (event === "round-trip-fail") {
 		return `Bridge tool call failed: ${String(d.name ?? "tool")} (${String(d.reason ?? "unknown")})`;
